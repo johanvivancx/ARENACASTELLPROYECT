@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar Sesión - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="login-title" style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+    <!-- Tarjeta centrada con sombra y borde superior dorado -->
+    <form action="{{ url_for('iniciar_sesion') }}" method="POST" class="card" aria-label="Formulario de Inicio de Sesión" style="width: 100%; max-width: 450px;">
+        
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h2 id="login-title">INICIAR SESIÓN</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Bienvenido de vuelta a Arena Castell</p>
+        </div>
+
+        <div class="form-group">
+            <label for="correo">Correo Electrónico</label>
+            <input type="email" id="correo" name="correo" required aria-required="true" placeholder="tu@correo.com">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" required aria-required="true" placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">Ingresar</button>
+
+        <div style="margin-top: 1.5rem; text-align: center; display: flex; flex-direction: column; gap: 0.8rem;">
+            <!-- Enlaces accesibles y contrastantes -->
+            <a href="{{ url_for('olvide_contrasena') }}" style="color: var(--accent-silver); text-decoration: underline; font-size: 0.9rem;">¿Olvidaste tu contraseña?</a>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+                ¿Eres nuevo? <a href="{{ url_for('registrarse') }}" style="color: var(--accent-gold); font-weight: bold; text-decoration: none;">Regístrate aquí</a>
+            </p>
+        </div>
+    </form>
+</section>
+{% endblock %}

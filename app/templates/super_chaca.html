@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Escuela Súper Chaca - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="chaca-title" style="text-align: center; margin-bottom: 3rem;">
+    <h2 id="chaca-title" style="font-size: 2.5rem; margin-bottom: 1rem;">ESCUELA DE FÚTBOL SÚPER CHACA</h2>
+    <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Formando a los futuros campeones. Entrenamiento profesional, táctico y físico para niños y jóvenes desde la Sub-8 hasta la Sub-18.</p>
+</section>
+
+<div class="cards-container" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+    <article class="card">
+        <h3>¿Qué Incluye?</h3>
+        <ul style="color: var(--text-muted); padding-left: 1.5rem; line-height: 2;">
+            <li>Entrenamientos 3 días a la semana.</li>
+            <li>Uniforme oficial de entrenamiento.</li>
+            <li>Inscripción cubierta a torneos locales.</li>
+            <li>Preparación física y técnica.</li>
+        </ul>
+    </article>
+
+    <article class="card" style="border-color: var(--accent-gold);">
+        <h3>Valores</h3>
+        <p style="font-size: 1.2rem; margin-bottom: 0.5rem;"><strong>Inscripción inicial:</strong> $80 <br><span style="font-size: 0.9rem; color: var(--text-muted);">(Cubre el primer mes, uniforme y torneos)</span></p>
+        <p style="font-size: 1.2rem;"><strong>Mensualidad:</strong> $50</p>
+        
+        <a href="{{ url_for('informacion_super_chaca') }}" class="btn-primary" style="margin-top: 1.5rem; width: 100%;">¡Inscribirme Ahora!</a>
+    </article>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Información de Reservas - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="info-reservas-title" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+    <form action="{{ url_for('informacion_reservas') }}" method="POST" class="card" aria-label="Formulario de Información de Reservas" style="width: 100%; max-width: 600px;">
+        
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h2 id="info-reservas-title">DETALLES DE RESERVA</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Selecciona el horario y tipo de evento</p>
+        </div>
+
+        <div class="form-group">
+            <label for="motivo">Tipo de Reserva</label>
+            <select id="motivo" name="motivo" required aria-required="true">
+                <option value="" disabled selected>-- ¿Qué evento vas a realizar? --</option>
+                <option value="PARTIDO">Partido por Hora ($25/hora)</option>
+                <option value="CUMPLEAÑOS">Cumpleaños / Evento Social ($80)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="fecha">Fecha de Reserva</label>
+            <input type="date" id="fecha" name="fecha" required aria-required="true">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+                <label for="hora_inicio">Hora de Inicio</label>
+                <input type="time" id="hora_inicio" name="hora_inicio" required aria-required="true">
+            </div>
+            <div class="form-group">
+                <label for="hora_fin">Hora de Fin</label>
+                <input type="time" id="hora_fin" name="hora_fin" required aria-required="true">
+            </div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem;">Continuar a Pagos</button>
+    </form>
+</section>
+{% endblock %}

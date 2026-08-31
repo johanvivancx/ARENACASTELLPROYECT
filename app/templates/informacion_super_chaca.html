@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscripción Súper Chaca - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="info-chaca-title" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+    <form action="{{ url_for('informacion_super_chaca') }}" method="POST" class="card" aria-label="Formulario de Información Súper Chaca" style="width: 100%; max-width: 600px;">
+        
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h2 id="info-chaca-title">DATOS DE INSCRIPCIÓN</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Escuela de Fútbol Súper Chaca</p>
+        </div>
+
+        <div class="form-group">
+            <label for="nombre_alumno">Nombre del Alumno</label>
+            <input type="text" id="nombre_alumno" name="nombre_alumno" required aria-required="true">
+        </div>
+
+        <div class="form-group">
+            <label for="cedula_alumno">Cédula del Alumno</label>
+            <input type="text" id="cedula_alumno" name="cedula_alumno" pattern="\d{10}" title="Debe contener 10 dígitos numéricos" required aria-required="true">
+        </div>
+
+        <div class="form-group">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria" required aria-required="true">
+                <option value="" disabled selected>-- Selecciona la categoría --</option>
+                <option value="SUB 8">Sub-8 (Nacidos 2018-2019)</option>
+                <option value="SUB 10">Sub-10 (Nacidos 2016-2017)</option>
+                <option value="SUB 12">Sub-12 (Nacidos 2014-2015)</option>
+                <option value="SUB 14">Sub-14 (Nacidos 2012-2013)</option>
+                <option value="SUB 16">Sub-16 (Nacidos 2010-2011)</option>
+                <option value="SUB 18">Sub-18 (Nacidos 2008-2009)</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="horario">Horario de Entrenamiento</label>
+            <select id="horario" name="horario" required aria-required="true">
+                <option value="" disabled selected>-- Selecciona un horario --</option>
+                <option value="manana">Lunes, Miércoles, Viernes (09:00 - 11:00)</option>
+                <option value="tarde">Lunes, Miércoles, Viernes (15:00 - 17:00)</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem;">Continuar a Pagos</button>
+    </form>
+</section>
+{% endblock %}

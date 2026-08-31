@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrarse - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="register-title" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+    <form action="{{ url_for('registrarse') }}" method="POST" class="card" aria-label="Formulario de Registro" style="width: 100%; max-width: 700px;">
+        
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h2 id="register-title">CREAR CUENTA</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Únete para reservar canchas y competir en nuestros torneos</p>
+        </div>
+
+        <!-- Grid para acomodar los inputs en 2 columnas en PC y 1 en móviles -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+            
+            <div class="form-group">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" name="nombre" required aria-required="true" placeholder="Ej: Juan Pérez">
+            </div>
+
+            <div class="form-group">
+                <label for="cedula">Cédula Ecuatoriana</label>
+                <!-- Prevención de Errores: Solo números y exactamente 10 -->
+                <input type="text" id="cedula" name="cedula" pattern="\d{10}" title="Debe contener exactamente 10 dígitos numéricos" required aria-required="true">
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" name="correo" required aria-required="true" placeholder="tu@correo.com">
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Teléfono Celular</label>
+                <input type="tel" id="telefono" name="telefono" required aria-required="true" placeholder="09...">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Contraseña</label>
+                <!-- Prevención de Errores: Mínimo 8 caracteres -->
+                <input type="password" id="password" name="password" required aria-required="true" minlength="8">
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirmar Contraseña</label>
+                <input type="password" id="confirm_password" name="confirm_password" required aria-required="true" minlength="8">
+            </div>
+            
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem;">Registrarme</button>
+
+        <div style="margin-top: 1.5rem; text-align: center;">
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+                ¿Ya tienes una cuenta? <a href="{{ url_for('iniciar_sesion') }}" style="color: var(--accent-gold); font-weight: bold; text-decoration: none;">Inicia sesión aquí</a>
+            </p>
+        </div>
+    </form>
+</section>
+{% endblock %}

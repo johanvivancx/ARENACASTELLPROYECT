@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Arena Castell{% endblock %}</title>
+    <!-- Vinculamos el CSS elegante -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="main-header" role="banner">
+        <div class="logo-container">
+            <!-- Recuerda guardar tu logo.png dentro de la carpeta static/img/ -->
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Arena Castell" class="logo-img" style="max-width: 150px;">
+        </div>
+        
+        <nav class="main-nav" role="navigation" aria-label="Navegación principal">
+            <ul>
+                <!-- Rutas públicas para todos -->
+                <li><a href="{{ url_for('index') }}" aria-current="page">Inicio</a></li>
+                <li><a href="{{ url_for('torneos') }}">Torneos</a></li>
+                <li><a href="{{ url_for('super_chaca') }}">Súper Chaca</a></li>
+                <li><a href="{{ url_for('reservas') }}">Reservas</a></li>
+                
+                <!-- Lógica de Flask: Solo se muestra si el rol es ADMIN -->
+                {% if session.get('rol') == 'ADMIN' %}
+                    <li><a href="#" style="color: #ef4444;">Panel Admin</a></li>
+                {% endif %}
+                
+                <!-- Lógica de Flask: Si ya inició sesión ve su perfil, sino, Iniciar Sesión -->
+                {% if session.get('usuario') %}
+                    <li><a href="{{ url_for('mi_perfil') }}" style="color: var(--accent-gold);">Mi Perfil</a></li>
+                {% else %}
+                    <li><a href="{{ url_for('iniciar_sesion') }}" style="color: var(--accent-gold);">Iniciar Sesión</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content" role="main">
+        <!-- Hueco donde se inyectarán todas las páginas -->
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

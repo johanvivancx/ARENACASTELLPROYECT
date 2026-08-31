@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Reservas - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="reservas-title" style="text-align: center; margin-bottom: 3rem;">
+    <h2 id="reservas-title" style="font-size: 2.5rem; margin-bottom: 1rem;">RESERVA DE CANCHAS</h2>
+    <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Disfruta de las mejores canchas sintéticas de Amaguaña para partidos con amigos, entrenamientos o celebraciones especiales.</p>
+</section>
+
+<div class="cards-container">
+    <article class="card">
+        <h3>Alquiler por Hora</h3>
+        <p style="color: var(--text-muted);">Reserva la cancha por horas exactas. Ideal para partidos casuales después del trabajo.</p>
+        <p style="font-size: 1.5rem; font-weight: bold; color: var(--accent-gold); margin-top: 1rem;">$25 / hora</p>
+        <a href="{{ url_for('informacion_reservas') }}" class="btn-primary" style="margin-top: auto; width: 100%;">Reservar Hora</a>
+    </article>
+
+    <article class="card">
+        <h3>Cumpleaños Deportivos</h3>
+        <p style="color: var(--text-muted);">Organiza el cumpleaños de tu hijo. Incluye uso de la cancha y área social techada.</p>
+        <p style="font-size: 1.5rem; font-weight: bold; color: var(--accent-gold); margin-top: 1rem;">$80 / evento (3 hrs)</p>
+        <a href="{{ url_for('informacion_reservas') }}" class="btn-primary" style="margin-top: auto; width: 100%;">Reservar Evento</a>
+    </article>
+</div>
+{% endblock %}

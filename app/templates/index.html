@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Arena Castell{% endblock %}
+
+{% block content %}
+<section class="hero-section" aria-labelledby="hero-title">
+    <h2 id="hero-title">LA CANCHA SINTÉTICA DE AMAGUAÑA</h2>
+    <p>Reserva por hora, levanta la copa en nuestros torneos o forma parte de Súper Chaca.</p>
+</section>
+
+<section aria-labelledby="services-title">
+    <div class="cards-container">
+        <article class="card">
+            <h3>Reservas</h3>
+            <p>Juega con tus amigos o celebra tu cumpleaños con las mejores instalaciones.</p>
+            <a href="#" class="btn-primary" aria-label="Ir a Reservas">Reservar</a>
+        </article>
+        
+        <article class="card">
+            <h3>Torneos</h3>
+            <p>Inscribe a tu equipo, compite al máximo nivel y demuestra quién manda en la cancha.</p>
+            <a href="{{ url_for('torneos') }}" class="btn-primary" aria-label="Ver Torneos">Inscripciones</a>
+        </article>
+        
+        <article class="card">
+            <h3>Súper Chaca</h3>
+            <p>Escuela de formación futbolística. Categorías desde la Sub-8 hasta la Sub-18.</p>
+            <a href="#" class="btn-primary" aria-label="Inscribirse a Súper Chaca">Únete a la Escuela</a>
+        </article>
+    </div>
+</section>
+{% endblock %}

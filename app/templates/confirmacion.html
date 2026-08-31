@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmación - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="confirm-title" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+    <div class="card" style="width: 100%; max-width: 600px; text-align: center; border-color: #22c55e;">
+        <!-- Icono de Check / Éxito -->
+        <div style="font-size: 4rem; color: #22c55e; margin-bottom: 1rem;">
+            ✓
+        </div>
+        
+        <h2 id="confirm-title" style="color: #22c55e; margin-bottom: 1rem;">¡PAGO RECIBIDO!</h2>
+        
+        <p style="font-size: 1.2rem; margin-bottom: 1rem;">Gracias por tu reserva o inscripción en <strong>Arena Castell</strong>.</p>
+        
+        <div style="background-color: rgba(34, 197, 94, 0.1); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem;">
+            <p style="color: var(--text-muted); font-size: 1rem;">
+                Te hemos enviado un correo a tu cuenta personal con toda la información detallada y tu comprobante de pago electrónico. Si inscribiste un equipo, revisa las instrucciones para subir la nómina de jugadores.
+            </p>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="btn-primary" style="margin: 0 auto;">Volver al Inicio</a>
+    </div>
+</section>
+{% endblock %}
