@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Historial - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="history-title" style="max-width: 1000px; margin: 0 auto; padding: 2rem 0;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 id="history-title" style="color: var(--accent-gold);">HISTORIAL DE PAGOS Y RESERVAS</h2>
+        <p style="color: var(--text-muted);">Consulta todo lo que has gestionado en Arena Castell</p>
+    </div>
+
+    <!-- Tabla accesible para pantallas grandes (y se puede ajustar a tarjetas en móviles con CSS si se requiere) -->
+    <div class="card" style="padding: 1.5rem; overflow-x: auto;">
+        <table style="width: 100%; text-align: left; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid var(--accent-silver); color: var(--accent-silver);">
+                    <th style="padding: 1rem;">Fecha</th>
+                    <th style="padding: 1rem;">Concepto</th>
+                    <th style="padding: 1rem;">Monto</th>
+                    <th style="padding: 1rem;">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Fila de Ejemplo 1 -->
+                <tr style="border-bottom: 1px solid #333;">
+                    <td style="padding: 1rem;">15-Ago-2026</td>
+                    <td style="padding: 1rem;">Reserva de Cancha (Cumpleaños)</td>
+                    <td style="padding: 1rem;">$80.00</td>
+                    <td style="padding: 1rem;"><span style="color: #22c55e; font-weight: bold;">Confirmado</span></td>
+                </tr>
+                <!-- Fila de Ejemplo 2 -->
+                <tr style="border-bottom: 1px solid #333;">
+                    <td style="padding: 1rem;">10-Ago-2026</td>
+                    <td style="padding: 1rem;">Mensualidad Súper Chaca (Sub-10)</td>
+                    <td style="padding: 1rem;">$50.00</td>
+                    <td style="padding: 1rem;"><span style="color: #22c55e; font-weight: bold;">Pagado</span></td>
+                </tr>
+                <!-- Fila de Ejemplo 3 -->
+                <tr style="border-bottom: 1px solid #333;">
+                    <td style="padding: 1rem;">05-Ago-2026</td>
+                    <td style="padding: 1rem;">Inscripción a Torneo de Verano</td>
+                    <td style="padding: 1rem;">$100.00</td>
+                    <td style="padding: 1rem;"><span style="color: var(--accent-gold); font-weight: bold;">Pendiente (Lista Jugadores)</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="text-align: center; margin-top: 2rem;">
+        <a href="{{ url_for('mi_perfil') }}" class="btn-primary">Regresar a Mi Perfil</a>
+    </div>
+</section>
+{% endblock %}

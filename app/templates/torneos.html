@@ -1,45 +1,28 @@
 {% extends 'base.html' %}
 
-{% block title %}Torneos - Arena Castell{% endblock %}
+{% block title %}Información Torneos - Arena Castell{% endblock %}
 
 {% block content %}
-<section aria-labelledby="tournaments-title">
-    <h2 id="tournaments-title" style="margin-bottom: 1rem; text-align: center;">INSCRIPCIÓN DE EQUIPOS</h2>
-    <p style="text-align: center; margin-bottom: 2rem;">Registra los datos de tu equipo. Al confirmar, recibirás un correo con los pasos para subir la nómina de jugadores.</p>
-
-    <form action="{{ url_for('torneos') }}" method="POST" class="card" aria-label="Formulario de Inscripción al Torneo" style="max-width: 600px; margin: 0 auto;">
-        
-        <div class="form-group">
-            <label for="nombre">Representante</label>
-            <input type="text" id="nombre" name="nombre" required>
-        </div>
-
-        <div class="form-group">
-            <label for="cedula">Cédula Ecuatoriana</label>
-            <input type="text" id="cedula" name="cedula" pattern="\d{10}" title="Debe contener 10 dígitos numéricos" required>
-        </div>
-
-        <div class="form-group">
-            <label for="correo">Correo Electrónico</label>
-            <input type="email" id="correo" name="correo" required>
-        </div>
-
-        <div class="form-group">
-            <label for="equipo">Nombre del Equipo</label>
-            <input type="text" id="equipo" name="equipo" required>
-        </div>
-
-        <div class="form-group">
-            <label for="metodo_pago">Método de Pago</label>
-            <select id="metodo_pago" name="metodo_pago" required>
-                <option value="" disabled selected>-- Elige una opción --</option>
-                <option value="transferencia">Transferencia Bancaria</option>
-                <option value="debito">Tarjeta de Débito</option>
-                <option value="credito">Tarjeta de Crédito</option>
-            </select>
-        </div>
-
-        <button type="submit" class="btn-primary" style="margin-top: 1rem; width: 100%;">Proceder al Pago</button>
-    </form>
+<section aria-labelledby="tournaments-info-title" style="text-align: center; margin-bottom: 3rem;">
+    <h2 id="tournaments-info-title" style="font-size: 2.5rem; margin-bottom: 1rem;">TORNEOS ARENA CASTELL</h2>
+    <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 700px; margin: 0 auto;">Inscribe a tu equipo, compite en las mejores ligas amateurs de Amaguaña y gana premios en efectivo, trofeos y medallas.</p>
 </section>
+
+<div class="cards-container">
+    <article class="card">
+        <h3>Liga Dominical (Categoría Libre)</h3>
+        <p style="color: var(--text-muted);">Juega todos los domingos. Sistema de grupos y eliminatorias. Máximo 20 jugadores por equipo.</p>
+        <p style="font-size: 1.5rem; font-weight: bold; color: var(--accent-gold); margin-top: 1rem;">Costo de Inscripción: $100</p>
+        <p style="font-size: 0.9rem; color: var(--accent-silver);">Premio 1er Lugar: $1000 + Copa</p>
+        <a href="{{ url_for('informacion_torneos_pago') }}" class="btn-primary" style="margin-top: auto; width: 100%;">Inscribir Equipo</a>
+    </article>
+
+    <article class="card">
+        <h3>Torneo Relámpago Nocturno</h3>
+        <p style="color: var(--text-muted);">Juegos de lunes a viernes en la noche. Ideal para equipos de empresas o grupos de amigos.</p>
+        <p style="font-size: 1.5rem; font-weight: bold; color: var(--accent-gold); margin-top: 1rem;">Costo de Inscripción: $60</p>
+        <p style="font-size: 0.9rem; color: var(--accent-silver);">Premio 1er Lugar: $500 + Copa</p>
+        <a href="{{ url_for('informacion_torneos_pago') }}" class="btn-primary" style="margin-top: auto; width: 100%;">Inscribir Equipo</a>
+    </article>
+</div>
 {% endblock %}

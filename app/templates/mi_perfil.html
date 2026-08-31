@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Perfil - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="profile-title" style="max-width: 800px; margin: 0 auto; padding: 2rem 0;">
+    <div style="text-align: center; margin-bottom: 2rem;">
+        <h2 id="profile-title">MI PERFIL</h2>
+        <p style="color: var(--text-muted);">Administra tu información personal y de contacto</p>
+    </div>
+
+    <form class="card" aria-label="Información del Usuario">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+            
+            <div class="form-group">
+                <label>Nombre Completo</label>
+                <input type="text" value="Usuario de Ejemplo" disabled style="background-color: #1a1a1a; cursor: not-allowed;">
+            </div>
+
+            <div class="form-group">
+                <label>Cédula Ecuatoriana</label>
+                <input type="text" value="1712345678" disabled style="background-color: #1a1a1a; cursor: not-allowed;">
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo Electrónico</label>
+                <input type="email" id="correo" name="correo" value="usuario@ejemplo.com">
+            </div>
+
+            <div class="form-group">
+                <label for="telefono">Teléfono Celular</label>
+                <input type="tel" id="telefono" name="telefono" value="0987654321">
+            </div>
+
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="button" class="btn-primary" style="flex: 1;">Actualizar Datos</button>
+            <a href="{{ url_for('mis_reservas_inscripciones') }}" class="btn-primary" style="flex: 1; background: linear-gradient(180deg, #333, #111); text-align: center;">Ver mis Pagos</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

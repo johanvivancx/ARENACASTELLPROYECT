@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscripción de Torneo - Arena Castell{% endblock %}
+
+{% block content %}
+<section aria-labelledby="form-tournaments-title" style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+    <form action="{{ url_for('informacion_torneos_pago') }}" method="POST" class="card" aria-label="Formulario de Datos para el Torneo" style="width: 100%; max-width: 600px;">
+        
+        <div style="text-align: center; margin-bottom: 1.5rem;">
+            <h2 id="form-tournaments-title">INSCRIPCIÓN DE EQUIPO</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Ingresa los datos del representante y tu equipo para proceder al pago.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="nombre_equipo">Nombre del Equipo</label>
+            <input type="text" id="nombre_equipo" name="nombre_equipo" required aria-required="true" placeholder="Ej: Los Galácticos">
+        </div>
+
+        <div class="form-group">
+            <label for="nombre_representante">Nombre del Representante</label>
+            <input type="text" id="nombre_representante" name="nombre_representante" required aria-required="true">
+        </div>
+
+        <div class="form-group">
+            <label for="cedula_representante">Cédula del Representante</label>
+            <input type="text" id="cedula_representante" name="cedula_representante" pattern="\d{10}" title="Debe contener exactamente 10 dígitos numéricos" required aria-required="true">
+        </div>
+
+        <div class="form-group">
+            <label for="torneo_seleccionado">Torneo a Inscribirse</label>
+            <select id="torneo_seleccionado" name="torneo_seleccionado" required aria-required="true">
+                <option value="" disabled selected>-- Elige el Torneo --</option>
+                <option value="dominical">Liga Dominical ($100)</option>
+                <option value="relampago">Torneo Relámpago Nocturno ($60)</option>
+            </select>
+        </div>
+
+        <!-- Mensaje de aviso de la lista de jugadores -->
+        <div style="background-color: rgba(251, 191, 36, 0.1); padding: 1rem; border-radius: 4px; margin-top: 1rem; border-left: 4px solid var(--accent-gold);">
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+                <strong>Nota:</strong> Una vez confirmado el pago, te enviaremos un correo electrónico con las instrucciones para cargar la nómina de tus jugadores (Máximo 20).
+            </p>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1.5rem;">Continuar a Pagos</button>
+    </form>
+</section>
+{% endblock %}
